@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "hackerone-phase4.fullname" . }}-frontend
+  labels:
+    {{- include "hackerone-phase4.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.frontendPort }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "hackerone-phase4.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend

@@ -1,0 +1,13 @@
+apiVersion: v2
+name: task-chatbot
+description: Cloud Native Task Management Chatbot
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - chatbot
+  - task-management
+  - kubernetes
+maintainers:
+  - name: Developer
+    email: dev@example.com

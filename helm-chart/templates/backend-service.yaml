@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "hackerone-phase4.fullname" . }}-backend
+  labels:
+    {{- include "hackerone-phase4.labels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
+spec:
+  type: ClusterIP
+  ports:
+    - port: {{ .Values.service.backendPort }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "hackerone-phase4.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: backend
